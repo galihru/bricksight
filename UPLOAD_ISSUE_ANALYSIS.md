@@ -1,7 +1,7 @@
 🔍 ANALISIS MASALAH UPLOAD GITHUB
 =====================================
 
-❌ MASALAH YANG DITEMUKAN:
+❌ MASALAH YANG DITEMUKAN
 ==========================
 
 1. 🔍 REPOSITORY SUDAH BERISI PROJECT LAIN
@@ -18,11 +18,12 @@
    - ESP32 akan upload ke: /data/sensor_raw_data.json
    - Repository galihru/smartgarden tidak punya folder data/
 
-💡 SOLUSI YANG DIPERLUKAN:
+💡 SOLUSI YANG DIPERLUKAN
 ==========================
 
 OPSI A: REPOSITORY BARU
 ------------------------
+
 Buat repository baru untuk Smart Garden ESP32:
 • galihru/smartgarden-esp32
 • galihru/iot-smartgarden  
@@ -30,15 +31,17 @@ Buat repository baru untuk Smart Garden ESP32:
 
 OPSI B: CLEAR & RESET REPOSITORY
 --------------------------------
+
 Kosongkan repository galihru/smartgarden
 Dan upload Smart Garden ESP32 system
 
 OPSI C: GUNAKAN SUBFOLDER
 -------------------------
+
 Upload ke galihru/smartgarden/esp32/data/
 Modifikasi ESP32 code untuk subfolder
 
-🔧 LANGKAH DEPLOYMENT:
+🔧 LANGKAH DEPLOYMENT
 ======================
 
 1. PILIH OPSI REPOSITORY (A/B/C di atas)
@@ -58,8 +61,9 @@ Modifikasi ESP32 code untuk subfolder
    - Check GitHub repository untuk file JSON
    - Monitor Serial output ESP32
 
-⚠️  PERLU TINDAKAN:
+⚠️  PERLU TINDAKAN
 ==================
+
 ✅ Tentukan repository mana yang akan digunakan
 ✅ Dapatkan GitHub Personal Access Token  
 ✅ Update WiFi credentials di SmartGarden.ino
