@@ -1,0 +1,19 @@
+Smart Garden PCB - Bill of Materials (BOM)
+==================================================
+
+Item	Qty	Reference	Value	Package	Description
+----------------------------------------------------------------------
+1	1	U1	ESP32-WROOM-32	ESP32-WROOM-32	WiFi Microcontroller
+2	1	J1	DHT22	PH-3P-2.54	Temperature/Humidity Sensor
+3	1	J2	SOIL	PH-2P-2.54	Soil Moisture Sensor
+4	1	J3	LDR	PH-2P-2.54	Light Dependent Resistor
+5	1	K1	RELAY	RELAY-5P	Pump Control Relay 5V
+6	1	K2	RELAY	RELAY-5P	Light Control Relay 5V
+7	1	J4	LCD_I2C	PH-4P-2.54	I2C LCD Connector
+8	1	J5	POWER	TB-2P-5.0	12V Power Terminal
+9	1	J6	USB	USB-C	Programming Connector
+10	4	H1-H4	MOUNT	3.0mm	Mounting Holes
+
+Total Components: 13 items
+PCB Size: 100mm x 80mm
+PCB Layers: 2 (Top + Bottom)

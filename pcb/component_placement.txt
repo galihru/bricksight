@@ -1,0 +1,20 @@
+Smart Garden PCB - Component Placement List
+==================================================
+
+Ref	Component	X(mm)	Y(mm)	Rotation	Package
+------------------------------------------------------------
+ESP32	ESP32-WROOM-32	25.0	60.0	0°	ESP32-WROOM-32
+DHT22_CONN	DHT22 Connector	10.0	45.0	0°	PH-3P-2.54
+SOIL_CONN	Soil Sensor	10.0	35.0	0°	PH-2P-2.54
+LDR_CONN	LDR Connector	10.0	25.0	0°	PH-2P-2.54
+PUMP_RELAY	Pump Relay	75.0	60.0	0°	RELAY-5P
+LIGHT_RELAY	Light Relay	75.0	45.0	0°	RELAY-5P
+LCD_CONN	LCD I2C Conn	50.0	15.0	0°	PH-4P-2.54
+POWER_CONN	Power Terminal	15.0	15.0	0°	TB-2P-5.0
+USB_CONN	USB Connector	85.0	15.0	0°	USB-C
+
+Mounting Holes:
+H1	Mounting Hole	5.0	5.0	0°	3.0mm
+H2	Mounting Hole	95.0	5.0	0°	3.0mm
+H3	Mounting Hole	5.0	75.0	0°	3.0mm
+H4	Mounting Hole	95.0	75.0	0°	3.0mm

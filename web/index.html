@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Garden Dashboard - AIdenation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            color: #2e7d32;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #e8f5e8;
+            border-radius: 25px;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .sensor-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #e8f5e8, #f1f8e9);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .sensor-item:hover {
+            transform: scale(1.05);
+        }
+
+        .sensor-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1b5e20;
+            margin-bottom: 0.5rem;
+        }
+
+        .sensor-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sensor-unit {
+            font-size: 1.2rem;
+            color: #4caf50;
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .plant-health {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .health-excellent {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            color: #1b5e20;
+        }
+
+        .health-good {
+            background: linear-gradient(135deg, #fff9c4, #fff59d);
+            color: #f57f17;
+        }
+
+        .health-fair {
+            background: linear-gradient(135deg, #ffe0b2, #ffcc02);
+            color: #ef6c00;
+        }
+
+        .health-poor {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            color: #c62828;
+        }
+
+        .health-status {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .recommendations {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .recommendations h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        .system-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .status-active {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            color: #1b5e20;
+        }
+
+        .status-inactive {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            color: #c62828;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4caf50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sensor-value {
+                font-size: 1.5rem;
+            }
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span style="font-size: 2rem;">🌱</span>
+                <h1>Smart Garden</h1>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="connection-status">Connected</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="alert-container"></div>
+
+        <div class="dashboard-grid">
+            <!-- Sensor Readings Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        📊 Sensor Readings
+                    </h2>
+                    <div class="loading" id="sensors-loading" style="display: none;"></div>
+                </div>
+                <div class="sensor-grid">
+                    <div class="sensor-item">
+                        <div class="sensor-value">
+                            <span id="temperature">--</span><span class="sensor-unit">°C</span>
+                        </div>
+                        <div class="sensor-label">Temperature</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-value">
+                            <span id="humidity">--</span><span class="sensor-unit">%</span>
+                        </div>
+                        <div class="sensor-label">Humidity</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-value">
+                            <span id="soil-moisture">--</span><span class="sensor-unit"></span>
+                        </div>
+                        <div class="sensor-label">Soil Moisture</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-value">
+                            <span id="light-level">--</span><span class="sensor-unit"></span>
+                        </div>
+                        <div class="sensor-label">Light Level</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plant Health Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        🌿 Plant Health
+                    </h2>
+                </div>
+                <div class="plant-health health-excellent" id="plant-health">
+                    <div class="health-status" id="health-status">Excellent</div>
+                    <div>Your plants are thriving!</div>
+                </div>
+                <div class="recommendations">
+                    <h4>AI Recommendations:</h4>
+                    <p id="recommendations">Conditions are optimal for plant growth.</p>
+                </div>
+            </div>
+
+            <!-- Control Panel Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        🎛️ Control Panel
+                    </h2>
+                </div>
+                <div class="control-panel">
+                    <button class="btn btn-primary" onclick="waterPlants()">
+                        💧 Water Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleLight()">
+                        💡 Toggle Light
+                    </button>
+                    <button class="btn btn-primary" onclick="enableAutoMode()">
+                        🤖 Auto Mode
+                    </button>
+                    <button class="btn btn-secondary" onclick="enableManualMode()">
+                        👤 Manual Mode
+                    </button>
+                </div>
+            </div>
+
+            <!-- System Status Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        ⚙️ System Status
+                    </h2>
+                </div>
+                <div class="system-status">
+                    <div class="status-item" id="pump-status">
+                        <strong>Water Pump</strong>
+                        <div>OFF</div>
+                    </div>
+                    <div class="status-item" id="light-status">
+                        <strong>Grow Light</strong>
+                        <div>OFF</div>
+                    </div>
+                    <div class="status-item" id="mode-status">
+                        <strong>Mode</strong>
+                        <div>AUTO</div>
+                    </div>
+                    <div class="status-item" id="wifi-status">
+                        <strong>WiFi</strong>
+                        <div>Connected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 AIdenation Smart Garden System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://github.com/galihru/smartgarden">GitHub Repository</a>
+                <a href="#" onclick="showAbout()">About</a>
+                <a href="#" onclick="showSettings()">Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let autoRefresh = true;
+        let refreshInterval = 5000; // 5 seconds
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Smart Garden Dashboard initialized');
+            refreshData();
+            
+            if (autoRefresh) {
+                setInterval(refreshData, refreshInterval);
+            }
+        });
+
+        // Fetch and update sensor data
+        async function refreshData() {
+            try {
+                showLoading('sensors-loading', true);
+                
+                const response = await fetch('/api/data');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                updateUI(data);
+                updateConnectionStatus(true);
+                
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                updateConnectionStatus(false);
+                showAlert('Failed to fetch sensor data', 'error');
+            } finally {
+                showLoading('sensors-loading', false);
+            }
+        }
+
+        // Update UI with fetched data
+        function updateUI(data) {
+            // Update sensor readings
+            document.getElementById('temperature').textContent = data.temperature?.toFixed(1) || '--';
+            document.getElementById('humidity').textContent = data.humidity?.toFixed(1) || '--';
+            document.getElementById('soil-moisture').textContent = data.soilMoisture || '--';
+            document.getElementById('light-level').textContent = data.lightLevel || '--';
+
+            // Update plant health
+            updatePlantHealth(data.plantHealthStatus || 'Unknown', data.recommendations || 'No recommendations available');
+
+            // Update system status
+            updateSystemStatus(data);
+        }
+
+        // Update plant health display
+        function updatePlantHealth(status, recommendations) {
+            const healthElement = document.getElementById('plant-health');
+            const statusElement = document.getElementById('health-status');
+            const recommendationsElement = document.getElementById('recommendations');
+
+            statusElement.textContent = status;
+            recommendationsElement.textContent = recommendations;
+
+            // Remove all health classes
+            healthElement.className = 'plant-health';
+            
+            // Add appropriate health class
+            switch (status.toLowerCase()) {
+                case 'excellent':
+                    healthElement.classList.add('health-excellent');
+                    break;
+                case 'good':
+                    healthElement.classList.add('health-good');
+                    break;
+                case 'fair':
+                    healthElement.classList.add('health-fair');
+                    break;
+                default:
+                    healthElement.classList.add('health-poor');
+            }
+        }
+
+        // Update system status indicators
+        function updateSystemStatus(data) {
+            const pumpStatus = document.getElementById('pump-status');
+            const lightStatus = document.getElementById('light-status');
+            const modeStatus = document.getElementById('mode-status');
+
+            // Update pump status
+            pumpStatus.className = 'status-item ' + (data.waterPumpActive ? 'status-active' : 'status-inactive');
+            pumpStatus.querySelector('div').textContent = data.waterPumpActive ? 'ON' : 'OFF';
+
+            // Update light status
+            lightStatus.className = 'status-item ' + (data.growLightActive ? 'status-active' : 'status-inactive');
+            lightStatus.querySelector('div').textContent = data.growLightActive ? 'ON' : 'OFF';
+
+            // Update mode status
+            modeStatus.querySelector('div').textContent = data.automaticMode ? 'AUTO' : 'MANUAL';
+        }
+
+        // Control functions
+        async function waterPlants() {
+            try {
+                const response = await fetch('/api/control?action=water');
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showAlert('Watering started successfully!', 'success');
+                } else {
+                    showAlert('Failed to start watering: ' + result.message, 'error');
+                }
+                
+                // Refresh data after a short delay
+                setTimeout(refreshData, 1000);
+                
+            } catch (error) {
+                showAlert('Error controlling water pump', 'error');
+            }
+        }
+
+        async function toggleLight() {
+            try {
+                const response = await fetch('/api/control?action=light');
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showAlert('Grow light toggled successfully!', 'success');
+                } else {
+                    showAlert('Failed to toggle light: ' + result.message, 'error');
+                }
+                
+                setTimeout(refreshData, 1000);
+                
+            } catch (error) {
+                showAlert('Error controlling grow light', 'error');
+            }
+        }
+
+        async function enableAutoMode() {
+            try {
+                const response = await fetch('/api/control?action=auto&mode=true');
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showAlert('Automatic mode enabled!', 'success');
+                } else {
+                    showAlert('Failed to enable auto mode: ' + result.message, 'error');
+                }
+                
+                setTimeout(refreshData, 1000);
+                
+            } catch (error) {
+                showAlert('Error setting automatic mode', 'error');
+            }
+        }
+
+        async function enableManualMode() {
+            try {
+                const response = await fetch('/api/control?action=auto&mode=false');
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showAlert('Manual mode enabled!', 'success');
+                } else {
+                    showAlert('Failed to enable manual mode: ' + result.message, 'error');
+                }
+                
+                setTimeout(refreshData, 1000);
+                
+            } catch (error) {
+                showAlert('Error setting manual mode', 'error');
+            }
+        }
+
+        // Utility functions
+        function showLoading(elementId, show) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.style.display = show ? 'inline-block' : 'none';
+            }
+        }
+
+        function updateConnectionStatus(connected) {
+            const statusElement = document.getElementById('connection-status');
+            const dot = document.querySelector('.status-dot');
+            
+            if (connected) {
+                statusElement.textContent = 'Connected';
+                dot.style.background = '#4caf50';
+            } else {
+                statusElement.textContent = 'Disconnected';
+                dot.style.background = '#f44336';
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            alertContainer.appendChild(alert);
+            
+            // Remove alert after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function showAbout() {
+            alert('Smart Garden System v1.0\n\nDeveloped by AIdenation Team\nAn IoT-based automated plant care system with AI recommendations.');
+        }
+
+        function showSettings() {
+            // This could open a settings modal in a real implementation
+            alert('Settings panel will be implemented in the next version.');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey) {
+                switch (event.key) {
+                    case 'w':
+                        event.preventDefault();
+                        waterPlants();
+                        break;
+                    case 'l':
+                        event.preventDefault();
+                        toggleLight();
+                        break;
+                    case 'r':
+                        event.preventDefault();
+                        refreshData();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "SmartGarden",
+  "version": "1.0.0",
+  "description": "AIdenation Smart Garden System with IoT capabilities",
+  "keywords": [
+    "IoT",
+    "Smart Garden",
+    "Agriculture",
+    "ESP32",
+    "Sensors",
+    "Automation"
+  ],
+  "authors": [
+    {
+      "name": "AIdenation Team",
+      "email": "team@aidenation.com"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galihru/smartgarden.git"
+  },
+  "dependencies": {
+    "ArduinoJson": "^6.21.3",
+    "DHT sensor library": "^1.4.4",
+    "LiquidCrystal I2C": "^1.1.2",
+    "WiFi": "*",
+    "WebServer": "*",
+    "HTTPClient": "*",
+    "EEPROM": "*"
+  },
+  "frameworks": ["arduino"],
+  "platforms": ["espressif32", "espressif8266"],
+  "build": {
+    "flags": [
+      "-DCORE_DEBUG_LEVEL=3",
+      "-DWIFI_SSID_MAX_LEN=32",
+      "-DWIFI_PASS_MAX_LEN=64"
+    ]
+  }
+}
