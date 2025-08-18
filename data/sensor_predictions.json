@@ -1,0 +1,47 @@
+[
+  {
+    "predicted_temp": 25.9,
+    "predicted_humidity": 50.0,
+    "predicted_soil1": 2555,
+    "predicted_soil2": 2457,
+    "predicted_light": 760,
+    "confidence": 0.89,
+    "timestamp": "2025-08-18 14:45:49"
+  },
+  {
+    "predicted_temp": 19.6,
+    "predicted_humidity": 71.6,
+    "predicted_soil1": 1125,
+    "predicted_soil2": 2564,
+    "predicted_light": 1764,
+    "confidence": 0.88,
+    "timestamp": "2025-08-18 14:45:51"
+  },
+  {
+    "predicted_temp": 21.3,
+    "predicted_humidity": 62.9,
+    "predicted_soil1": 3458,
+    "predicted_soil2": 3585,
+    "predicted_light": 1023,
+    "confidence": 0.9,
+    "timestamp": "2025-08-18 14:45:53"
+  },
+  {
+    "predicted_temp": 26.3,
+    "predicted_humidity": 59.2,
+    "predicted_soil1": 3933,
+    "predicted_soil2": 1219,
+    "predicted_light": 2843,
+    "confidence": 0.79,
+    "timestamp": "2025-08-18 14:45:55"
+  },
+  {
+    "predicted_temp": 34.2,
+    "predicted_humidity": 50.8,
+    "predicted_soil1": 2985,
+    "predicted_soil2": 4009,
+    "predicted_light": 2645,
+    "confidence": 0.72,
+    "timestamp": "2025-08-18 14:45:58"
+  }
+]

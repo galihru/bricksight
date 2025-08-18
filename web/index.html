@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Garden Dashboard - AIdenation</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
     <style>
         * {
             margin: 0;
@@ -69,9 +71,17 @@
         }
 
         @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
         }
 
         .container {
@@ -282,8 +292,13 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         .alert {
@@ -355,6 +370,7 @@
         }
     </style>
 </head>
+
 <body>
     <header class="header">
         <div class="header-content">
@@ -495,10 +511,10 @@
         let refreshInterval = 5000; // 5 seconds
 
         // Initialize the dashboard
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             console.log('Smart Garden Dashboard initialized');
             refreshData();
-            
+
             if (autoRefresh) {
                 setInterval(refreshData, refreshInterval);
             }
@@ -508,16 +524,16 @@
         async function refreshData() {
             try {
                 showLoading('sensors-loading', true);
-                
+
                 const response = await fetch('/api/data');
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                
+
                 const data = await response.json();
                 updateUI(data);
                 updateConnectionStatus(true);
-                
+
             } catch (error) {
                 console.error('Error fetching data:', error);
                 updateConnectionStatus(false);
@@ -553,7 +569,7 @@
 
             // Remove all health classes
             healthElement.className = 'plant-health';
-            
+
             // Add appropriate health class
             switch (status.toLowerCase()) {
                 case 'excellent':
@@ -593,16 +609,16 @@
             try {
                 const response = await fetch('/api/control?action=water');
                 const result = await response.json();
-                
+
                 if (result.status === 'success') {
                     showAlert('Watering started successfully!', 'success');
                 } else {
                     showAlert('Failed to start watering: ' + result.message, 'error');
                 }
-                
+
                 // Refresh data after a short delay
                 setTimeout(refreshData, 1000);
-                
+
             } catch (error) {
                 showAlert('Error controlling water pump', 'error');
             }
@@ -612,15 +628,15 @@
             try {
                 const response = await fetch('/api/control?action=light');
                 const result = await response.json();
-                
+
                 if (result.status === 'success') {
                     showAlert('Grow light toggled successfully!', 'success');
                 } else {
                     showAlert('Failed to toggle light: ' + result.message, 'error');
                 }
-                
+
                 setTimeout(refreshData, 1000);
-                
+
             } catch (error) {
                 showAlert('Error controlling grow light', 'error');
             }
@@ -630,15 +646,15 @@
             try {
                 const response = await fetch('/api/control?action=auto&mode=true');
                 const result = await response.json();
-                
+
                 if (result.status === 'success') {
                     showAlert('Automatic mode enabled!', 'success');
                 } else {
                     showAlert('Failed to enable auto mode: ' + result.message, 'error');
                 }
-                
+
                 setTimeout(refreshData, 1000);
-                
+
             } catch (error) {
                 showAlert('Error setting automatic mode', 'error');
             }
@@ -648,15 +664,15 @@
             try {
                 const response = await fetch('/api/control?action=auto&mode=false');
                 const result = await response.json();
-                
+
                 if (result.status === 'success') {
                     showAlert('Manual mode enabled!', 'success');
                 } else {
                     showAlert('Failed to enable manual mode: ' + result.message, 'error');
                 }
-                
+
                 setTimeout(refreshData, 1000);
-                
+
             } catch (error) {
                 showAlert('Error setting manual mode', 'error');
             }
@@ -673,7 +689,7 @@
         function updateConnectionStatus(connected) {
             const statusElement = document.getElementById('connection-status');
             const dot = document.querySelector('.status-dot');
-            
+
             if (connected) {
                 statusElement.textContent = 'Connected';
                 dot.style.background = '#4caf50';
@@ -686,13 +702,13 @@
         function showAlert(message, type) {
             const alertContainer = document.getElementById('alert-container');
             const alert = document.createElement('div');
-            
+
             alert.className = `alert alert-${type}`;
             alert.textContent = message;
             alert.style.display = 'block';
-            
+
             alertContainer.appendChild(alert);
-            
+
             // Remove alert after 5 seconds
             setTimeout(() => {
                 alert.remove();
@@ -709,7 +725,7 @@
         }
 
         // Keyboard shortcuts
-        document.addEventListener('keydown', function(event) {
+        document.addEventListener('keydown', function (event) {
             if (event.ctrlKey) {
                 switch (event.key) {
                     case 'w':
@@ -729,4 +745,5 @@
         });
     </script>
 </body>
+
 </html>

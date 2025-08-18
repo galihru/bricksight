@@ -1,0 +1,32 @@
+{
+  "github": {
+    "owner": "galihru",
+    "repo": "smartgarden",
+    "branch": "main",
+    "api_base": "https://api.github.com/repos/galihru/smartgarden/contents",
+    "upload_interval": "120000"
+  },
+  "files_to_upload": [
+    "SmartGarden.ino",
+    "src/",
+    "arduino/",
+    "web/",
+    "data/",
+    "pcb_final/",
+    "LIBRARIES.md",
+    "QUICKSTART.md",
+    "Makefile",
+    "platformio.ini"
+  ],
+  "files_to_exclude": [
+    "README.md",
+    "LICENSE",
+    ".git/",
+    ".gitignore",
+    "__pycache__/",
+    "*.pyc",
+    "*.tmp",
+    "*.log"
+  ],
+  "upload_message": "Auto update from Smart Garden ESP32 System"
+}

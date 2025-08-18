@@ -5,11 +5,13 @@
 To compile and run this project, you need to install the following libraries through the Arduino IDE Library Manager:
 
 ### Core Libraries (ESP32/ESP8266)
+
 1. **ESP32/ESP8266 Board Package**
    - ESP32: `https://dl.espressif.com/dl/package_esp32_index.json`
    - ESP8266: `https://arduino.esp8266.com/stable/package_esp8266com_index.json`
 
 ### Sensor Libraries
+
 1. **DHT sensor library** by Adafruit
    - Version: 1.4.4 or higher
    - For DHT22 temperature/humidity sensor
@@ -23,11 +25,13 @@ To compile and run this project, you need to install the following libraries thr
    - For DS18B20 temperature sensors (optional)
 
 ### Display Libraries
+
 1. **LiquidCrystal I2C** by Frank de Brabander
    - Version: 1.1.2 or higher
    - For 20x4 I2C LCD display
 
 ### Networking Libraries
+
 1. **ArduinoJson** by Benoit Blanchon
    - Version: 6.21.3 or higher
    - For JSON data handling in web API
@@ -42,10 +46,12 @@ To compile and run this project, you need to install the following libraries thr
    - For making HTTP requests to external APIs
 
 ### Storage Libraries
+
 1. **EEPROM** (Built-in)
    - For persistent storage of settings
 
 ### Optional Libraries
+
 1. **AsyncTCP** (ESP32) / **ESPAsyncTCP** (ESP8266)
    - For advanced async web server capabilities
 
@@ -55,12 +61,14 @@ To compile and run this project, you need to install the following libraries thr
 ## Installation Instructions
 
 ### Method 1: Arduino IDE Library Manager
+
 1. Open Arduino IDE
 2. Go to Tools > Manage Libraries
 3. Search for each library by name
 4. Click Install on each required library
 
 ### Method 2: PlatformIO
+
 If using PlatformIO, add these to your `platformio.ini`:
 
 ```ini
@@ -78,15 +86,17 @@ lib_deps =
 ```
 
 ### Method 3: Manual Installation
+
 Download libraries from their GitHub repositories and extract to Arduino/libraries folder:
 
-- DHT Library: https://github.com/adafruit/DHT-sensor-library
-- ArduinoJson: https://github.com/bblanchon/ArduinoJson
-- LiquidCrystal I2C: https://github.com/johnrickman/LiquidCrystal_I2C
+- DHT Library: <https://github.com/adafruit/DHT-sensor-library>
+- ArduinoJson: <https://github.com/bblanchon/ArduinoJson>
+- LiquidCrystal I2C: <https://github.com/johnrickman/LiquidCrystal_I2C>
 
 ## Board Configuration
 
-### ESP32 Settings:
+### ESP32 Settings
+
 - Board: "ESP32 Dev Module"
 - Flash Mode: "QIO"
 - Flash Size: "4MB"
@@ -94,7 +104,8 @@ Download libraries from their GitHub repositories and extract to Arduino/librari
 - Flash Frequency: "80MHz"
 - Upload Speed: "921600"
 
-### ESP8266 Settings:
+### ESP8266 Settings
+
 - Board: "NodeMCU 1.0 (ESP-12E Module)"
 - Flash Size: "4M (3M SPIFFS)"
 - Flash Mode: "DIO"
@@ -103,14 +114,17 @@ Download libraries from their GitHub repositories and extract to Arduino/librari
 
 ## Troubleshooting
 
-### Common Issues:
+### Common Issues
+
 1. **Library not found**: Make sure all libraries are installed correctly
 2. **Compilation errors**: Check ESP32/ESP8266 core version compatibility
 3. **WiFi connection issues**: Verify SSID and password in code
 4. **Sensor reading errors**: Check wiring and sensor connections
 
-### Library Conflicts:
+### Library Conflicts
+
 If you encounter conflicts between different versions:
+
 1. Remove all related libraries
 2. Restart Arduino IDE
 3. Install the specific versions mentioned above
@@ -118,6 +132,7 @@ If you encounter conflicts between different versions:
 ## Hardware Connections
 
 Refer to the schematic in the PCB folder for proper connections:
+
 - DHT22: Data pin to GPIO4
 - Soil Moisture: Analog pin to A0
 - LDR: Analog pin to A1

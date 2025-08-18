@@ -3,6 +3,7 @@
 ## 🚀 Quick Installation
 
 ### Prerequisites
+
 - Arduino IDE 1.8.19+ or PlatformIO
 - ESP32 development board
 - Required sensors and components (see BOM)
@@ -28,13 +29,16 @@ pio run -t upload
 ```
 
 ### WiFi Configuration
+
 Edit `arduino/SmartGarden.ino`:
+
 ```cpp
 const String WIFI_SSID = "YourWiFiName";
 const String WIFI_PASSWORD = "YourWiFiPassword";
 ```
 
 ### Hardware Connections
+
 | ESP32 Pin | Component | Wire Color |
 |-----------|-----------|------------|
 | GPIO4     | DHT22     | Yellow     |
@@ -44,11 +48,13 @@ const String WIFI_PASSWORD = "YourWiFiPassword";
 | GND       | Common GND | Black      |
 
 ### Access Dashboard
+
 1. Power on the system
 2. Check LCD for IP address
 3. Open browser: `http://[ESP32_IP]/`
 
 ## 📱 Features
+
 - ✅ Real-time monitoring
 - ✅ Automated watering  
 - ✅ AI plant health analysis
@@ -56,9 +62,11 @@ const String WIFI_PASSWORD = "YourWiFiPassword";
 - ✅ Manual override controls
 
 ## 🔧 Troubleshooting
+
 - **No WiFi**: Check credentials and signal strength
 - **Sensor errors**: Verify wiring and power supply
 - **Web access**: Confirm IP address and network connection
 
 ## 📖 Full Documentation
+
 See [README.md](README.md) for complete setup instructions.

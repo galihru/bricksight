@@ -1,0 +1,31 @@
+SMART GARDEN DEPLOYMENT GUIDE
+==============================
+
+1. HARDWARE SETUP:
+   - Connect ESP32 according to SmartGarden.ino pin definitions
+   - Upload PCB files from pcb_final/ folder for manufacturing
+   
+2. SOFTWARE SETUP:
+   - Install Arduino IDE
+   - Add ESP32 board support
+   - Install required libraries:
+     * WiFi
+     * ArduinoJson
+     * HTTPClient
+     
+3. GITHUB CONFIGURATION:
+   - Get GitHub Personal Access Token
+   - Update token in SmartGarden.ino line ~50
+   - Repository: galihru/smartgarden (excludes README.md & LICENSE)
+   
+4. DEPLOYMENT:
+   - Upload SmartGarden.ino to ESP32
+   - System uploads data every 2 minutes to GitHub
+   
+5. FILES INCLUDED:
+   - SmartGarden.ino: Main system code
+   - data/: JSON databases and config
+   - pcb_final/: PCB manufacturing files
+   
+Author: Smart Garden FNN System
+Version: Production Ready v1.0

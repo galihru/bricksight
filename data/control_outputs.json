@@ -1,0 +1,52 @@
+[
+  {
+    "pump_status": false,
+    "fan_status": false,
+    "light_status": true,
+    "pump_duration": 0,
+    "fan_speed": 0,
+    "light_intensity": 80,
+    "reason": "Low light (604) or low temp (24.9\u00b0C)",
+    "timestamp": "2025-08-18 14:45:49"
+  },
+  {
+    "pump_status": false,
+    "fan_status": false,
+    "light_status": true,
+    "pump_duration": 0,
+    "fan_speed": 0,
+    "light_intensity": 80,
+    "reason": "Low light (1879) or low temp (20.3\u00b0C)",
+    "timestamp": "2025-08-18 14:45:51"
+  },
+  {
+    "pump_status": true,
+    "fan_status": false,
+    "light_status": true,
+    "pump_duration": 5,
+    "fan_speed": 0,
+    "light_intensity": 80,
+    "reason": "Soil dry (current: 3568.5, predicted: 3521.5); Low light (839) or low temp (23.3\u00b0C)",
+    "timestamp": "2025-08-18 14:45:53"
+  },
+  {
+    "pump_status": false,
+    "fan_status": false,
+    "light_status": false,
+    "pump_duration": 0,
+    "fan_speed": 0,
+    "light_intensity": 0,
+    "reason": "",
+    "timestamp": "2025-08-18 14:45:55"
+  },
+  {
+    "pump_status": true,
+    "fan_status": true,
+    "light_status": false,
+    "pump_duration": 5,
+    "fan_speed": 100,
+    "light_intensity": 0,
+    "reason": "Soil dry (current: 3503.5, predicted: 3497.0); High temperature (current: 34.0\u00b0C, predicted: 34.2\u00b0C)",
+    "timestamp": "2025-08-18 14:45:58"
+  }
+]

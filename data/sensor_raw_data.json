@@ -1,0 +1,42 @@
+[
+  {
+    "temperature": 24.9,
+    "humidity": 45.3,
+    "soil1": 2479,
+    "soil2": 2538,
+    "light": 604,
+    "timestamp": "2025-08-18 14:45:49"
+  },
+  {
+    "temperature": 20.3,
+    "humidity": 74.4,
+    "soil1": 1058,
+    "soil2": 2497,
+    "light": 1879,
+    "timestamp": "2025-08-18 14:45:51"
+  },
+  {
+    "temperature": 23.3,
+    "humidity": 58.6,
+    "soil1": 3452,
+    "soil2": 3685,
+    "light": 839,
+    "timestamp": "2025-08-18 14:45:53"
+  },
+  {
+    "temperature": 28.1,
+    "humidity": 59.9,
+    "soil1": 3967,
+    "soil2": 1221,
+    "light": 2776,
+    "timestamp": "2025-08-18 14:45:55"
+  },
+  {
+    "temperature": 34.0,
+    "humidity": 51.0,
+    "soil1": 3075,
+    "soil2": 3932,
+    "light": 2480,
+    "timestamp": "2025-08-18 14:45:58"
+  }
+]
